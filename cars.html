@@ -1,0 +1,176 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Luxury Cars</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Glassmorphic Search Bar */
+    .search-container {
+      display: flex;
+      justify-content: center;
+      margin: 20px 0;
+    }
+    .search-bar {
+      width: 60%;
+      padding: 12px 20px;
+      font-size: 18px;
+      border-radius: 30px;
+      border: none;
+      outline: none;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(15px);
+      color: #fff;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.2);
+    }
+    .search-bar::placeholder {
+      color: #ddd;
+    }
+
+    /* Grid of Cars */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 25px;
+      margin-top: 20px;
+    }
+    .card {
+      background: #1c1c1c;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.6);
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: scale(1.03);
+    }
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .info {
+      padding: 15px;
+    }
+    .info h3 {
+      margin: 0;
+      color: #ffcc00;
+    }
+    .info p {
+      margin: 5px 0;
+      color: #ddd;
+    }
+    .price {
+      font-weight: bold;
+      color: #00e6e6;
+    }
+    .buy-btn {
+      margin-top: 10px;
+      padding: 10px 20px;
+      background: #00c853;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+    .buy-btn:hover {
+      background: #009624;
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- Sidebar -->
+  <input type="checkbox" id="menu-toggle">
+  <label for="menu-toggle" class="menu-btn">☰ Menu</label>
+
+  <div class="sidebar">
+    <h2>🚗 My Cars</h2>
+    <a href="index.html">Home</a>
+    <a href="cars.html">Cars</a>
+    <a href="about.html">About</a>
+    <a href="cart.html">🛒 Cart</a>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+    <h1>Our Luxury Car Collection</h1>
+
+    <!-- Search Bar -->
+    <div class="search-container">
+      <input type="text" class="search-bar" id="search" placeholder="🔍 Search your dream car...">
+    </div>
+
+    <div class="cards" id="car-list">
+      <!-- Cars dynamically added here -->
+    </div>
+  </div>
+
+  <!-- JS Cars -->
+  <script>
+    const cars = [
+      {name: "Porsche 911", price: 18.4, image: "https://tse2.mm.bing.net/th/id/OIP.MazuXO3gjuAgZJgyrKMhzQHaEK?rs=1&pid=ImgDetMain&o=7&rm=3"},
+      {name: "BMW M8", price: 24.4, image: "https://bmw.scene7.com/is/image/BMW/m8_second:2to1?fmt=webp&wid=1024&hei=512"},
+      {name: "McLaren 720S", price: 46.5, image: "https://imgd.aeplcdn.com/664x374/n/cw/ec/95143/720s-coupe-exterior-right-front-three-quarter.jpeg?q=80"},
+      {name: "Aston Martin DB11", price: 38.0, image: "https://imgd.aeplcdn.com/664x374/cw/ec/25539/Aston-Martin-DB11-Right-Front-Three-Quarter-82872.jpg?v=201711021421&q=80"},
+      {name: "Ferrari F8 Tributo", price: 40.2, image: "https://tse2.mm.bing.net/th/id/OIP.hBP-ugnEbKTmdYNjVKGRVgHaE9?rs=1&pid=ImgDetMain&o=7&rm=3"},
+      {name: "Lamborghini Aventador", price: 62.5, image: "https://tse2.mm.bing.net/th/id/OIP.qy5WgK9IWpML4qMcn3f5nAHaEW?rs=1&pid=ImgDetMain&o=7&rm=3"},
+      {name: "Bugatti Chiron", price: 300.0, image: "https://th.bing.com/th/id/R.e01956e28ff7197bfadf2f9747fce3a9?rik=g62zpwXqctEkkg&riu=http%3a%2f%2fhdqwalls.com%2fwallpapers%2f2016-bugatti-chiron.jpg&ehk=tFzvvmKxwvVjndu6L9yLz%2ftFV%2bIlLmTlavSR9uu5gE8%3d&risl=&pid=ImgRaw&r=0"},
+      {name: "Rolls Royce Phantom", price: 95.0, image: "https://i.pinimg.com/originals/f6/cd/ba/f6cdba216e3f1450e5ea41a65e7fe2fd.jpg"},
+      {name: "Mercedes AMG GT", price: 23.0, image: "https://cdn.motor1.com/images/mgl/XBGv4l/s1/mercedes-amg-gt-gt2-pro.jpg"},
+      {name: "Audi R8", price: 22.0, image: "https://tse4.mm.bing.net/th/id/OIP.I26R8xn4uzyl4I8WR-HJeAHaEK?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3"},
+      {name: "Bentley Continental GT", price: 36.0, image: "https://bluesky.cdn.imgeng.in/cogstock-images/aea1fcc7-ac95-4984-a0ad-27569b3965c3.jpg?migeng=/w_1200/"},
+      {name: "Jaguar F-Type", price: 15.0, image: "https://tse3.mm.bing.net/th/id/OIP.rMkb9Gu9iK-VkxI1X_kcyQHaEK?rs=1&pid=ImgDetMain&o=7&rm=3"},
+      {name: "Maserati MC20", price: 35.0, image: "https://cdn.motor1.com/images/mgl/3KQ06/s1/maserati-mc20-bianco-audace.jpg"},
+      {name: "Pagani Huayra", price: 280.0, image: "https://cimg3.ibsrv.net/ibimg/hgm/1920x1080-1/100/710/pagani-huayra-roadster-bc_100710163.jpg"},
+      {name: "Koenigsegg Jesko", price: 280.0, image: "https://wallpaperaccess.com/full/1892126.jpg"},
+      {name: "Tesla Roadster", price: 20.0, image: "https://cdn.motor1.com/images/mgl/G4z31/s1/tesla-roadster.jpg"},
+      {name: "Ford GT", price: 28.0, image: "https://cdn.dealeraccelerate.com/bagauction/10/1644/86086/1920x1440/2019-ford-gt-heritage-edition"},
+      {name: "Chevrolet Corvette C8", price: 15.5, image: "https://static0.carbuzzimages.com/wordpress/wp-content/uploads/gallery-images/original/837000/400/837425.jpg"},
+      {name: "Nissan GT-R", price: 12.0, image: "https://th.bing.com/th/id/R.793758fd237dcbf650bdf93ebc47c8f6?rik=VULNGBUOnrpqbA&riu=http%3a%2f%2fperformancedrive.com.au%2fwp-content%2fuploads%2f2016%2f05%2f2017-Nissan-GT-R-Nismo.jpg&ehk=ZbaZLC2rhuH2i%2btIp79pElis24wcHX1kFiUaiHidlto%3d&risl=&pid=ImgRaw&r=0"},
+      {name: "Lexus LFA", price: 37.0, image: "https://tse1.mm.bing.net/th/id/OIP.mEuYSs_9b4LUNQ2n3KTSeAHaEK?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3"},
+    ];
+
+    const carList = document.getElementById("car-list");
+
+    function displayCars(list) {
+      carList.innerHTML = "";
+      list.forEach(car => {
+        const div = document.createElement("div");
+        div.className = "card";
+        div.innerHTML = `
+          <img src="${car.image}" alt="${car.name}">
+          <div class="info">
+            <h3>${car.name}</h3>
+            <p>${car.name} blends luxury with performance.</p>
+            <p class="price">₹ ${car.price} Million</p>
+            <button class="buy-btn" onclick="addToCart('${car.name}', ${car.price}, '${car.image}')">Buy</button>
+          </div>
+        `;
+        carList.appendChild(div);
+      });
+    }
+
+    function addToCart(name, price, image) {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart.push({name, price, image});
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert(name + " added to cart! Total items: " + cart.length);
+    }
+
+    // Search Functionality
+    document.getElementById("search").addEventListener("input", function() {
+      const val = this.value.toLowerCase();
+      const filtered = cars.filter(car => car.name.toLowerCase().includes(val));
+      displayCars(filtered);
+    });
+
+    // Initial Load
+    displayCars(cars);
+  </script>
+</body>
+</html>

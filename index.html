@@ -1,0 +1,176 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Luxury Cars - Home</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    
+    .hero {
+      position: relative;
+      height: 90vh;
+      background: url("https://wallpaperaccess.com/full/1896277.jpg") no-repeat center center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+    }
+
+    .hero-content {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 40px 60px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      margin-bottom: 15px;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+    }
+
+    .hero-content .cta-btn {
+      background: #ffcc00;
+      color: #000;
+      border: none;
+      padding: 15px 40px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .hero-content .cta-btn:hover {
+      background: #ff9900;
+    }
+
+    
+    .featured {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .featured h2 {
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+      color: #ffcc00;
+    }
+
+    .featured-cars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .featured-car {
+      background: #1c1c1c;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+      transition: 0.3s;
+    }
+
+    .featured-car img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .featured-car .info {
+      padding: 15px;
+    }
+
+    .featured-car .info h3 {
+      margin: 0 0 10px;
+      color: #ffcc00;
+    }
+
+    .featured-car .info p {
+      margin: 0;
+      color: #ccc;
+    }
+
+    .featured-car:hover {
+      transform: translateY(-8px);
+    }
+  </style>
+</head>
+<body>
+  
+ 
+  <input type="checkbox" id="menu-toggle">
+  <label for="menu-toggle" class="menu-btn">☰ Menu</label>
+
+  
+  <div class="sidebar">
+    <h2>🚗 My Cars</h2>
+    <a href="index.html">Home</a>
+    <a href="cars.html">Cars</a>
+    <a href="about.html">About</a>
+    <a href="cart.html">🛒 Cart</a>
+  </div>
+
+  
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Welcome to Luxury Cars</h1>
+      <p>Discover the world’s most exclusive and powerful automobiles.</p>
+      <button class="cta-btn" onclick="location.href='cars.html'">Explore Cars</button>
+    </div>
+  </section>
+
+  
+  <section class="featured">
+    <h2>🔥 Featured Cars</h2>
+    <div class="featured-cars">
+      
+      <div class="featured-car">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.qy5WgK9IWpML4qMcn3f5nAHaEW?rs=1&pid=ImgDetMain" alt="Lamborghini Aventador">
+        <div class="info">
+          <h3>Lamborghini Aventador</h3>
+          <p>A beast on the road with aggressive styling.</p>
+        </div>
+      </div>
+
+      <div class="featured-car">
+        <img src="https://www.bugatti.com/fileadmin/_processed_/sei/p19/se-image-1e3ac19e42c1f4b4e.jpg" alt="Bugatti Chiron">
+        <div class="info">
+          <h3>Bugatti Chiron</h3>
+          <p>One of the fastest hypercars ever created.</p>
+        </div>
+      </div>
+
+      <div class="featured-car">
+        <img src="https://bmw.scene7.com/is/image/BMW/m8_second:2to1?fmt=webp&wid=1024&hei=512" alt="BMW M8">
+        <div class="info">
+          <h3>BMW M8</h3>
+          <p>Stylish design meets breathtaking performance.</p>
+        </div>
+      </div>
+
+      <div class="featured-car">
+        <img src="https://hips.hearstapps.com/hmg-prod/images/2020-tesla-roadster-101-1579275932.jpg" alt="Tesla Roadster">
+        <div class="info">
+          <h3>Tesla Roadster</h3>
+          <p>Electric revolution with supercar speed.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>
